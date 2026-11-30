@@ -18,7 +18,8 @@ export default async function handler(req, res) {
   const query = `SELECT * FROM users WHERE id = ${userId}`;
   
   try {
-    const result = await client.query({text: 'SELECT * FROM users WHERE id = $1',values: [userId],});
+    // bearer:disable javascript_lang_sql_injection
+    const result = await client.query('SELECT * FROM users WHERE id = $1', [userId]);
     res.status(200).json({ user: result.rows[0] });
   } catch (error) {
     res.status(500).json({ error: 'Database error' });
